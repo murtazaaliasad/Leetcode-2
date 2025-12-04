@@ -1,0 +1,60 @@
+#include <stdio.h>
+#include <string.h>
+
+int removeduplicates(int* nums, int numssize) {
+    if (numssize == 0) {
+        return 0;
+    }
+
+    int kptr = 1; 
+
+    for (int iptr = 1; iptr < numssize; iptr++) {
+        if (nums[iptr] != nums[kptr - 1]) {
+            nums[kptr] = nums[iptr];
+            kptr++;
+        }
+    }
+
+    return kptr;
+}
+
+void printarray(int* nums, int numssize, int k) {
+    printf("[");
+    for (int i = 0; i < numssize; i++) {
+        if (i < k) {
+            printf("%d", nums[i]);
+        } else {
+            printf("_");
+        }
+        if (i < numssize - 1) {
+            printf(", ");
+        }
+    }
+    printf("]\n");
+}
+
+int main() {
+    int nums1[] = {1, 1, 2};
+    int size1 = sizeof(nums1) / sizeof(nums1[0]);
+    
+    printf("Example 1 Input: [1, 1, 2]\n");
+    
+    int k1 = removeduplicates(nums1, size1);
+    
+    printf("Example 1 Output: k = %d, nums = ", k1);
+    printarray(nums1, size1, k1); 
+
+    printf("--------------------\n");
+
+    int nums2[] = {0, 0, 1, 1, 1, 2, 2, 3, 3, 4};
+    int size2 = sizeof(nums2) / sizeof(nums2[0]);
+    
+    printf("Example 2 Input: [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]\n");
+    
+    int k2 = removeduplicates(nums2, size2);
+    
+    printf("Example 2 Output: k = %d, nums = ", k2);
+    printarray(nums2, size2, k2); 
+
+    return 0;
+}
