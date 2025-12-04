@@ -1,0 +1,53 @@
+=#include <stdio.h>
+#include <string.h>
+
+void reversestring(char* s, int ssize) {
+    int left = 0;
+    int right = ssize - 1;
+    
+    while (left < right) {
+        char temp = s[left];
+        s[left] = s[right];
+        s[right] = temp;
+        
+        left++;
+        right--;
+    }
+}
+
+void printstring(char* s, int ssize) {
+    printf("[");
+    for (int i = 0; i < ssize; i++) {
+        printf("\"%c\"", s[i]);
+        if (i < ssize - 1) {
+            printf(", ");
+        }
+    }
+    printf("]\n");
+}
+
+int main() {
+    char s1[] = {'h', 'e', 'l', 'l', 'o'};
+    int size1 = sizeof(s1) / sizeof(s1[0]);
+    printf("Example 1 Input: ");
+    printstring(s1, size1);
+    
+    reversestring(s1, size1);
+    
+    printf("Example 1 Output: ");
+    printstring(s1, size1); 
+
+    printf("--------------------\n");
+
+    char s2[] = {'H', 'a', 'n', 'n', 'a', 'h'};
+    int size2 = sizeof(s2) / sizeof(s2[0]);
+    printf("Example 2 Input: ");
+    printstring(s2, size2);
+    
+    reversestring(s2, size2);
+    
+    printf("Example 2 Output: ");
+    printstring(s2, size2); 
+
+    return 0;
+}
