@@ -1,0 +1,60 @@
+#include <stdio.h>
+
+void movezeroes(int* nums, int numssize) {
+    int insertpos = 0;
+    
+    for (int i = 0; i < numssize; i++) {
+        if (nums[i] != 0) {
+            nums[insertpos] = nums[i];
+            insertpos++;
+        }
+    }
+    
+    while (insertpos < numssize) {
+        nums[insertpos] = 0;
+        insertpos++;
+    }
+}
+
+void printarray(int* nums, int numssize) {
+    printf("[");
+    for (int i = 0; i < numssize; i++) {
+        printf("%d", nums[i]);
+        if (i < numssize - 1) {
+            printf(", ");
+        }
+    }
+    printf("]\n");
+}
+
+int main() {
+    int nums1[] = {0, 1, 0, 3, 12};
+    int size1 = sizeof(nums1) / sizeof(nums1[0]);
+    printf("Example 1 Input: ");
+    printarray(nums1, size1);
+    movezeroes(nums1, size1);
+    printf("Example 1 Output: ");
+    printarray(nums1, size1); 
+
+    printf("--------------------\n");
+
+    int nums2[] = {0};
+    int size2 = sizeof(nums2) / sizeof(nums2[0]);
+    printf("Example 2 Input: ");
+    printarray(nums2, size2);
+    movezeroes(nums2, size2);
+    printf("Example 2 Output: ");
+    printarray(nums2, size2); 
+
+    printf("--------------------\n");
+    
+    int nums3[] = {1, 2, 0, 4, 0, 5};
+    int size3 = sizeof(nums3) / sizeof(nums3[0]);
+    printf("Example 3 Input: ");
+    printarray(nums3, size3);
+    movezeroes(nums3, size3);
+    printf("Example 3 Output: ");
+    printarray(nums3, size3); 
+
+    return 0;
+}
